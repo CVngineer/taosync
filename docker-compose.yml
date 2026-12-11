@@ -1,0 +1,13 @@
+services:
+  taosync:
+    image: taosync-fnos:2026-11-09
+    container_name: taosync
+    restart: unless-stopped
+    ports:
+      - "8023:8023"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data/taosync:/app/data
+      # 如需将云盘文件同步到 NAS 本地媒体库目录，请取消下方注释并修改宿主机路径：
+      # - /vol1/1000/Media:/media
